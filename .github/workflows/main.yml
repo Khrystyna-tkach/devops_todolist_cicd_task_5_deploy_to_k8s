@@ -11,7 +11,7 @@ on:
 
 env:
   PythonVersion: 3.8
-  DockerImageName: ${{ vars.DOCKER_IMAGE_NAME }}
+  DockerImageName: khrystyna079/todoapp
 
 jobs:
   python-ci:
@@ -128,7 +128,7 @@ jobs:
     with:
       environment: development
       version: ${{ github.sha }}
-      image-name: ${{ vars.DOCKER_IMAGE_NAME }}
+      image-name: khrystyna079/todoapp
       helm-release-name: todoapp
 
   deploy-helm-staging:
@@ -140,5 +140,5 @@ jobs:
     with:
       environment: staging
       version: ${{ github.sha }}
-      image-name: ${{ vars.DOCKER_IMAGE_NAME }}
+      image-name: khrystyna079/todoapp
       helm-release-name: todoapp-staging
