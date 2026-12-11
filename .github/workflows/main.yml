@@ -124,7 +124,7 @@ jobs:
     needs: [helm-ci, docker-ci]
 
     uses: ./.github/workflows/topic5-deployment-workflow.yml
-
+    secrets: inherit
     with:
       environment: development
       version: ${{ github.sha }}
@@ -136,7 +136,7 @@ jobs:
     needs: deploy-helm-dev
 
     uses: ./.github/workflows/topic5-deployment-workflow.yml
-
+    secrets: inherit
     with:
       environment: staging
       version: ${{ github.sha }}
